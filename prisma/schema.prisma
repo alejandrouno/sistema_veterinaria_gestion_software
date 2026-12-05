@@ -1,0 +1,14 @@
+// Esquema de la base de datos del Sistema de Gestión Veterinaria.
+// Documentación: https://pris.ly/d/prisma-schema
+//
+// Cada cambio en este archivo se aplica con:
+//   npx prisma migrate dev --name <descripcion>
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
