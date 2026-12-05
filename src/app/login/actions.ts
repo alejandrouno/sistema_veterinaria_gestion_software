@@ -17,7 +17,11 @@ export async function iniciarSesion(
   _estadoAnterior: EstadoLogin,
   formData: FormData,
 ): Promise<EstadoLogin> {
-  const email = String(formData.get("email") ?? "");
+  // Los correos no distinguen mayúsculas y el autocompletado suele dejar
+  // espacios: se normalizan para que coincidan con los guardados.
+  const email = String(formData.get("email") ?? "")
+    .trim()
+    .toLowerCase();
   const password = String(formData.get("password") ?? "");
 
   const errores: { email?: string; password?: string } = {};
