@@ -1,25 +1,5 @@
-const modulos = [
-  {
-    titulo: "Pacientes",
-    descripcion: "Registro de mascotas: especie, raza, edad, peso y datos clínicos.",
-    icono: "🐾",
-  },
-  {
-    titulo: "Propietarios",
-    descripcion: "Datos de contacto de los dueños y mascotas asociadas.",
-    icono: "👤",
-  },
-  {
-    titulo: "Citas",
-    descripcion: "Agenda de consultas, vacunaciones y controles.",
-    icono: "📅",
-  },
-  {
-    titulo: "Historial clínico",
-    descripcion: "Diagnósticos, tratamientos y evolución de cada paciente.",
-    icono: "📋",
-  },
-];
+import Link from "next/link";
+import { MODULOS } from "@/lib/modulos";
 
 export default function Home() {
   return (
@@ -27,7 +7,12 @@ export default function Home() {
       <header className="border-b border-emerald-100 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <span className="text-xl font-semibold text-emerald-700">VetCare</span>
-          <span className="text-sm text-gray-500">v1.0.0</span>
+          <Link
+            href="/login"
+            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+          >
+            Iniciar sesión
+          </Link>
         </div>
       </header>
 
@@ -43,7 +28,7 @@ export default function Home() {
         </section>
 
         <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {modulos.map((modulo) => (
+          {MODULOS.map((modulo) => (
             <article
               key={modulo.titulo}
               className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm"

@@ -15,8 +15,39 @@ citas e historial clínico. Construido con **Next.js**, **TypeScript** y
 npm install            # instala dependencias y genera el cliente de Prisma
 cp .env.example .env   # configura la conexión a la base de datos
 npm run db:migrate     # crea la base de datos SQLite con las tablas
+npm run db:seed        # crea el usuario administrador
 npm run dev
 ```
+
+### Variables de entorno
+
+| Variable         | Descripción                                        |
+| ---------------- | -------------------------------------------------- |
+| `DATABASE_URL`   | Ruta del archivo SQLite (`file:./prisma/dev.db`).  |
+| `SESSION_SECRET` | Clave aleatoria para firmar la cookie de sesión.   |
+
+## Módulos
+
+### Inicio de sesión (`/login`)
+
+- Acceso del personal de la clínica con correo y contraseña.
+- Usuario de prueba creado por `npm run db:seed`:
+
+  | Correo              | Contraseña  | Rol   |
+  | ------------------- | ----------- | ----- |
+  | `admin@vetcare.com` | `Admin123!` | ADMIN |
+
+- Las contraseñas se guardan cifradas con **bcrypt**.
+- La sesión se guarda en una cookie `httpOnly` firmada (JWT) que dura 8 horas.
+- `/dashboard` solo es accesible con sesión iniciada; sin ella, el sistema
+  redirige a `/login`.
+
+| Archivo                    | Responsabilidad                                  |
+| -------------------------- | ------------------------------------------------ |
+| `src/app/login/`           | Página, formulario y acciones de login/logout.   |
+| `src/lib/session.ts`       | Crear, leer y eliminar la cookie de sesión.      |
+| `src/lib/auth.ts`          | Obtener el usuario actual a partir de la sesión. |
+| `src/proxy.ts`             | Redirecciones según el estado de la sesión.      |
 
 ## Base de datos
 
