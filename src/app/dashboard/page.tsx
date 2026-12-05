@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { FechaHoy } from "@/components/fecha-hoy";
 import { obtenerUsuarioActual } from "@/lib/auth";
-import { MODULOS } from "@/lib/modulos";
-import { cerrarSesion } from "../login/actions";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "Panel | VetCare",
@@ -11,56 +11,14 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="border-b border-emerald-100 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <span className="text-xl font-semibold text-emerald-700">VetCare</span>
-          <Suspense fallback={<span className="text-sm text-gray-400">Cargando…</span>}>
-            <MenuUsuario />
-          </Suspense>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
-        <Suspense fallback={<div className="h-16" />}>
-          <Bienvenida />
-        </Suspense>
-
-        <section className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {MODULOS.map((modulo) => (
-            <article
-              key={modulo.titulo}
-              className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm"
-            >
-              <div className="text-3xl" aria-hidden>
-                {modulo.icono}
-              </div>
-              <h2 className="mt-4 text-lg font-semibold">{modulo.titulo}</h2>
-              <p className="mt-1 text-sm text-gray-500">Próximamente</p>
-            </article>
-          ))}
-        </section>
-      </main>
-    </div>
-  );
-}
-
-async function MenuUsuario() {
-  const usuario = await obtenerUsuarioActual();
-  return (
-    <div className="flex items-center gap-4">
-      <span className="text-sm text-gray-600">
-        {usuario.nombre} · <span className="text-gray-400">{usuario.rol}</span>
-      </span>
-      <form action={cerrarSesion}>
-        <button
-          type="submit"
-          className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50"
-        >
-          Cerrar sesión
-        </button>
-      </form>
-    </div>
+    <>
+      <Suspense fallback={<div className="h-16" />}>
+        <Bienvenida />
+      </Suspense>
+      <Suspense fallback={<div className="mt-8 h-32" />}>
+        <Resumen />
+      </Suspense>
+    </>
   );
 }
 
@@ -74,6 +32,37 @@ async function Bienvenida() {
       <p className="mt-1 text-gray-600">
         <FechaHoy />
       </p>
+    </section>
+  );
+}
+
+async function Resumen() {
+  await obtenerUsuarioActual();
+  const [propietarios, mascotas] = await Promise.all([
+    prisma.propietario.count(),
+    prisma.mascota.count(),
+  ]);
+
+  const tarjetas = [
+    { titulo: "Propietarios", valor: propietarios, icono: "👤", href: "/dashboard/propietarios" },
+    { titulo: "Mascotas", valor: mascotas, icono: "🐾", href: "/dashboard/mascotas" },
+  ];
+
+  return (
+    <section className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {tarjetas.map((t) => (
+        <Link
+          key={t.titulo}
+          href={t.href}
+          className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow"
+        >
+          <div className="text-3xl" aria-hidden>
+            {t.icono}
+          </div>
+          <p className="mt-4 text-3xl font-bold">{t.valor}</p>
+          <h2 className="text-sm font-medium text-gray-600">{t.titulo}</h2>
+        </Link>
+      ))}
     </section>
   );
 }
