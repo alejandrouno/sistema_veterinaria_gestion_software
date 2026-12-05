@@ -4,6 +4,14 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-12-05
+
+### Añadido
+
+- Módulo de propietarios: registro, búsqueda y eliminación.
+- Módulo de mascotas: registro asociado a un propietario.
+- Menú de navegación y resumen con totales en el panel.
+
 ## [1.1.1] - 2026-12-05
 
 ### Corregido
