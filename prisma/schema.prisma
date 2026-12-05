@@ -12,3 +12,13 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+// Personal de la clínica que puede ingresar al sistema.
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  password  String // hash bcrypt, nunca la contraseña en texto plano
+  rol       String   @default("VETERINARIO") // ADMIN | VETERINARIO | RECEPCIONISTA
+  creadoEn  DateTime @default(now())
+}
