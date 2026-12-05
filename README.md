@@ -9,15 +9,47 @@ citas e historial clínico. Construido con **Next.js**, **TypeScript** y
 - Node.js 20 o superior
 - npm
 
-## Instalación y ejecución
+## Instalación y ejecución (paso a paso)
+
+Requisitos previos: tener instalado [Node.js 20 o superior](https://nodejs.org)
+(incluye npm) y [Git](https://git-scm.com). Comprobar con `node -v` y `git --version`.
 
 ```bash
-npm install            # instala dependencias y genera el cliente de Prisma
-cp .env.example .env   # configura la conexión a la base de datos
-npm run db:migrate     # crea la base de datos SQLite con las tablas
-npm run db:seed        # crea el usuario administrador
+# 1. Clonar el repositorio y entrar a la carpeta
+git clone https://github.com/alejandrouno/sistema_veterinaria_gestion_software.git
+cd sistema_veterinaria_gestion_software
+
+# 2. Instalar dependencias (también genera el cliente de Prisma)
+npm install
+
+# 3. Crear el archivo de configuración .env a partir del ejemplo
+cp .env.example .env          # PowerShell / Git Bash / Linux / macOS
+# copy .env.example .env      # Símbolo del sistema (cmd) de Windows
+
+# 4. Crear la base de datos SQLite con sus tablas
+npm run db:migrate
+
+# 5. Cargar el usuario administrador y datos de ejemplo
+npm run db:seed
+
+# 6. Iniciar el servidor de desarrollo
 npm run dev
 ```
+
+7. Abrir [http://localhost:3000](http://localhost:3000), pulsar **Iniciar sesión**
+   e ingresar con `admin@vetcare.com` / `Admin123!`.
+
+Para detener el servidor: `Ctrl + C`.
+
+### Problemas frecuentes
+
+| Problema | Solución |
+| -------- | -------- |
+| `Falta la variable de entorno SESSION_SECRET` | No se creó el `.env`: repetir el paso 3. |
+| `Cannot read properties of undefined (reading 'findMany')` | Ejecutar `npm run db:migrate` y reiniciar `npm run dev`. |
+| `Another next dev server is already running` | Ya hay un servidor abierto: usarlo o cerrarlo con `Ctrl + C`. |
+| El puerto 3000 está ocupado | Next.js usará otro (por ejemplo 3001); ver la URL en la terminal. |
+| Correo o contraseña incorrectos | Ejecutar `npm run db:seed` para crear el usuario administrador. |
 
 ### Variables de entorno
 
@@ -56,7 +88,10 @@ npm run dev
   en `prisma/migrations/`, ambos versionados en Git.
 - `npm run db:studio` abre una interfaz web para ver y editar los datos.
 
-Abrir [http://localhost:3000](http://localhost:3000).
+### Propietarios y mascotas (`/dashboard/propietarios`, `/dashboard/mascotas`)
+
+- Registro, búsqueda y eliminación de propietarios.
+- Registro de mascotas (especie, raza, edad, peso) asociadas a un propietario.
 
 ## Gestión de la configuración
 
