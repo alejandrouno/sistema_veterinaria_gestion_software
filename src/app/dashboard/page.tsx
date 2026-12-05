@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { obtenerUsuarioActual } from "@/lib/auth";
+import { MODULOS } from "@/lib/modulos";
 import { cerrarSesion } from "../login/actions";
 
 export const metadata: Metadata = {
   title: "Panel | VetCare",
 };
-
-const modulos = [
-  { titulo: "Pacientes", icono: "🐾" },
-  { titulo: "Propietarios", icono: "👤" },
-  { titulo: "Citas", icono: "📅" },
-  { titulo: "Historial clínico", icono: "📋" },
-];
 
 export default function DashboardPage() {
   return (
@@ -32,7 +26,7 @@ export default function DashboardPage() {
         </Suspense>
 
         <section className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {modulos.map((modulo) => (
+          {MODULOS.map((modulo) => (
             <article
               key={modulo.titulo}
               className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm"

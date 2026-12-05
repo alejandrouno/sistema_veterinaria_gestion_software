@@ -1,27 +1,5 @@
 import Link from "next/link";
-
-const modulos = [
-  {
-    titulo: "Pacientes",
-    descripcion: "Registro de mascotas: especie, raza, edad, peso y datos clínicos.",
-    icono: "🐾",
-  },
-  {
-    titulo: "Propietarios",
-    descripcion: "Datos de contacto de los dueños y mascotas asociadas.",
-    icono: "👤",
-  },
-  {
-    titulo: "Citas",
-    descripcion: "Agenda de consultas, vacunaciones y controles.",
-    icono: "📅",
-  },
-  {
-    titulo: "Historial clínico",
-    descripcion: "Diagnósticos, tratamientos y evolución de cada paciente.",
-    icono: "📋",
-  },
-];
+import { MODULOS } from "@/lib/modulos";
 
 export default function Home() {
   return (
@@ -50,7 +28,7 @@ export default function Home() {
         </section>
 
         <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {modulos.map((modulo) => (
+          {MODULOS.map((modulo) => (
             <article
               key={modulo.titulo}
               className="rounded-xl border border-emerald-100 bg-white p-6 shadow-sm"
