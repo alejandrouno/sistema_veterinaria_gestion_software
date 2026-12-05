@@ -26,6 +26,35 @@ async function main() {
   });
 
   console.log(`Usuario listo: ${admin.email}`);
+
+  // Datos de ejemplo: solo si todavía no hay propietarios registrados.
+  if ((await prisma.propietario.count()) === 0) {
+    await prisma.propietario.create({
+      data: {
+        nombre: "María Fernández",
+        telefono: "71234567",
+        email: "maria.fernandez@correo.com",
+        direccion: "Av. Las Américas 123",
+        mascotas: {
+          create: [
+            { nombre: "Firulais", especie: "Perro", raza: "Labrador", edad: 4, peso: 28.5 },
+            { nombre: "Misha", especie: "Gato", raza: "Siamés", edad: 2, peso: 4.2 },
+          ],
+        },
+      },
+    });
+    await prisma.propietario.create({
+      data: {
+        nombre: "Carlos Rojas",
+        telefono: "76543210",
+        direccion: "Calle Sucre 45",
+        mascotas: {
+          create: [{ nombre: "Rocky", especie: "Perro", raza: "Bulldog", edad: 6, peso: 22 }],
+        },
+      },
+    });
+    console.log("Datos de ejemplo creados: 2 propietarios y 3 mascotas.");
+  }
 }
 
 main()
