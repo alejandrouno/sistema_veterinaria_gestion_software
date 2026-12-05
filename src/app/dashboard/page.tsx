@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FechaHoy } from "@/components/fecha-hoy";
 import { obtenerUsuarioActual } from "@/lib/auth";
 import { MODULOS } from "@/lib/modulos";
 import { cerrarSesion } from "../login/actions";
@@ -65,13 +66,14 @@ async function MenuUsuario() {
 
 async function Bienvenida() {
   const usuario = await obtenerUsuarioActual();
-  const hoy = new Date().toISOString().slice(0, 10);
   return (
     <section>
       <h1 className="text-3xl font-bold tracking-tight">
         Bienvenido, {usuario.nombre}
       </h1>
-      <p className="mt-1 text-gray-600">Fecha: {hoy}</p>
+      <p className="mt-1 text-gray-600">
+        <FechaHoy />
+      </p>
     </section>
   );
 }
