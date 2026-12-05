@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const modulos = [
   {
     titulo: "Pacientes",
@@ -27,7 +29,12 @@ export default function Home() {
       <header className="border-b border-emerald-100 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <span className="text-xl font-semibold text-emerald-700">VetCare</span>
-          <span className="text-sm text-gray-500">v1.0.0</span>
+          <Link
+            href="/login"
+            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+          >
+            Iniciar sesión
+          </Link>
         </div>
       </header>
 
