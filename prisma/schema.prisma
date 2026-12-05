@@ -22,3 +22,27 @@ model Usuario {
   rol       String   @default("VETERINARIO") // ADMIN | VETERINARIO | RECEPCIONISTA
   creadoEn  DateTime @default(now())
 }
+
+// Dueño de una o varias mascotas.
+model Propietario {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  telefono  String
+  email     String?
+  direccion String?
+  creadoEn  DateTime  @default(now())
+  mascotas  Mascota[]
+}
+
+// Paciente de la clínica.
+model Mascota {
+  id            Int         @id @default(autoincrement())
+  nombre        String
+  especie       String // Perro | Gato | Ave | Conejo | Otro
+  raza          String?
+  edad          Int? // en años
+  peso          Float? // en kg
+  propietarioId Int
+  propietario   Propietario @relation(fields: [propietarioId], references: [id], onDelete: Cascade)
+  creadoEn      DateTime    @default(now())
+}
